@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazedur Rahim Fiaz | Product Manager Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #eef1f6; /* Lighter, cooler background */
+            scroll-behavior: smooth;
+        }
+
+        /* Custom smooth scroll bar for aesthetics */
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #eef1f6; }
+        body::-webkit-scrollbar-thumb { background-color: #4f46e5; border-radius: 20px; border: 2px solid #eef1f6; }
+
+        /* General Card Styling (Soft Shadow & Rounded) */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.8); /* Slightly less transparent */
+            border: 1px solid rgba(255, 255, 255, 0.6); /* More defined white border */
+            backdrop-filter: blur(15px); /* Stronger blur for Glassmorphism */
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px 0 rgba(31, 38, 135, 0.12); /* Stronger overall shadow */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Enhanced Skill Card Hover Effect */
+        .skill-card-animation:hover {
+            transform: translateY(-10px) scale(1.03); /* More pronounced lift */
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.3); /* Stronger shadow glow */
+            border-color: #4f46e5; /* Solid indigo border on hover */
+        }
+
+        /* Project Card Hover Effect (Highlight on the left and subtle shadow for depth) */
+        .project-card {
+            border-left: 6px solid transparent;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            border-left-color: #4f46e5; /* Indigo color highlight */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* Add shadow on hover */
+        }
+        
+        /* --- Scroll Reveal Animations --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delay for experience/skill items */
+        .scroll-reveal:nth-child(1) { transition-delay: 0.1s; }
+        .scroll-reveal:nth-child(2) { transition-delay: 0.2s; }
+        .scroll-reveal:nth-child(3) { transition-delay: 0.3s; }
+        .scroll-reveal:nth-child(4) { transition-delay: 0.4s; }
+    </style>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Intersection Observer for Scroll Reveal
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg bg-opacity-90 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl font-extrabold text-indigo-600 tracking-wider">
+                MRF<span class="text-gray-900">.pm</span>
+            </div>
+            <div class="space-x-4 flex">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-150 font-medium hidden sm:block">About</a>
+                <a href="#experience" class="text-gray-600 hover:text-indigo-600 transition duration-150 font-medium">Experience</a>
+                <a href="#skills" class="text-gray-600 hover:text-indigo-600 transition duration-150 font-medium hidden sm:block">Skills</a>
+                <a href="#contact" class="text-white bg-indigo-600 hover:bg-indigo-700 rounded-full px-4 py-2 text-sm font-semibold transition duration-150 shadow-md">Get In Touch</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <!-- Hero Section -->
+        <section id="about" class="pt-8 pb-24 text-center">
+            <p class="text-sm font-extrabold text-indigo-600 uppercase tracking-widest mb-3 scroll-reveal">Product & Engineering</p>
+            <h1 class="text-5xl sm:text-7xl font-extrabold text-gray-900 leading-tight mb-6 scroll-reveal">
+                Mazedur Rahim <span class="text-indigo-600">Fiaz</span>
+            </h1>
+            <p class="max-w-4xl mx-auto text-xl text-gray-700 mb-8 scroll-reveal">
+                I am a Computer Science and Engineering student at Lehigh University with five years of hands-on product and project management experience across student-led ventures and international nonprofit work. I'm driven by designing solutions that improve real user experiences and iterating quickly based on feedback.
+            </p>
+            <!-- UPDATED: Added Download Resume Button -->
+            <div class="flex justify-center flex-wrap gap-4 scroll-reveal">
+                <a href="mailto:mazedurrahimfiaz@gmail.com" class="text-indigo-600 hover:text-indigo-800 transition duration-150 flex items-center font-medium">
+                    <!-- Email Icon (Lucide) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    mazedurrahimfiaz@gmail.com
+                </a>
+                <a href="#" class="text-indigo-600 hover:text-indigo-800 transition duration-150 flex items-center font-medium">
+                    <!-- LinkedIn Icon (Lucide) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    LinkedIn
+                </a>
+                
+                <!-- New Download Link -->
+                <a href="PM Background - Mazedur Rahim Fiaz.pdf" download="Mazedur_Rahim_Fiaz_Resume.pdf" class="text-white bg-indigo-600 hover:bg-indigo-700 rounded-full px-4 py-2 text-sm font-semibold transition duration-150 shadow-md flex items-center">
+                    <!-- Download Icon (Lucide) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download Resume
+                </a>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-12 text-center scroll-reveal">Product & Project Experience</h2>
+
+            <div class="space-y-8 md:space-y-12">
+
+                <!-- Project 1: Vision Green Organization -->
+                <div class="project-card glass-card p-6 sm:p-8 rounded-xl scroll-reveal">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-extrabold text-gray-900">Vision Green Organization</h3>
+                        <p class="text-md text-indigo-600 font-semibold">Co-Founder & Product Manager</p>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-4">Global climate literacy platform across South Asia + EU.</p>
+                    <ul class="text-gray-700 space-y-2 list-none p-0">
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Led product strategy and coordinate cross-functional collaboration with 10+ partner organizations.
+                        </li>
+                        <li class="flex items-start">
+                             <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Designed, launched, and iterated **Tal Pata**, reaching 3,000+ active readers.
+                        </li>
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Managed timelines, feature prioritization, content releases, and stakeholder communication.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Project 2: CompareU -->
+                <div class="project-card glass-card p-6 sm:p-8 rounded-xl scroll-reveal">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-extrabold text-gray-900">CompareU</h3>
+                        <p class="text-md text-indigo-600 font-semibold">Product Lead (startup project)</p>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-4">Platform targeting student motivation/use habits.</p>
+                    <ul class="text-gray-700 space-y-2 list-none p-0">
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Defined feature scope and MVP, ran rapid iteration cycles based on beta feedback.
+                        </li>
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Built usage analytics to measure retention + engagement, informing roadmap decisions.
+                        </li>
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Incorporated AI insight model improvements.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Project 3: Lehigh Auxiliary Services -->
+                <div class="project-card glass-card p-6 sm:p-8 rounded-xl scroll-reveal">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-extrabold text-gray-900">Lehigh Auxiliary Services</h3>
+                        <p class="text-md text-indigo-600 font-semibold">Data Analyst (Product Insight)</p>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-4">Analyzing service systems and user experience.</p>
+                    <ul class="text-gray-700 space-y-2 list-none p-0">
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Analyzed service systems + user experience to support operational improvements.
+                        </li>
+                        <li class="flex items-start">
+                            <!-- Checkmark SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Presented insights to non-technical decision-makers using R.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-2xl mt-16 p-8">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-12 text-center scroll-reveal">Core Skills & Technical Fluency</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Skill Group 1: Product & Strategy -->
+                <div class="glass-card p-6 rounded-2xl border-2 border-indigo-300 skill-card-animation scroll-reveal">
+                    <!-- Icon: LayoutGrid (Product) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3 h-8 w-8 text-indigo-600"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <h3 class="text-xl font-extrabold text-indigo-700 mb-3">Product & Strategy</h3>
+                    <ul class="text-gray-700 space-y-2 text-base">
+                        <li>Feature Scoping & Prioritization</li>
+                        <li>User Research & Feedback Loops</li>
+                        <li>Roadmapping & MVP Definition</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Group 2: Execution & Collaboration -->
+                <div class="glass-card p-6 rounded-2xl border-2 border-indigo-300 skill-card-animation scroll-reveal">
+                    <!-- Icon: Users (Collaboration) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3 h-8 w-8 text-indigo-600"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <h3 class="text-xl font-extrabold text-indigo-700 mb-3">Execution & Collaboration</h3>
+                    <ul class="text-gray-700 space-y-2 text-base">
+                        <li>Sprint & Timeline Planning</li>
+                        <li>Cross-Functional Communication</li>
+                        <li>Stakeholder Alignment & Reporting</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Group 3: Data & Technical Tools -->
+                <div class="glass-card p-6 rounded-2xl border-2 border-indigo-300 skill-card-animation scroll-reveal">
+                    <!-- Icon: Database (Data) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3 h-8 w-8 text-indigo-600"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                    <h3 class="text-xl font-extrabold text-indigo-700 mb-3">Data & Technical Tools</h3>
+                    <ul class="text-gray-700 space-y-2 text-base">
+                        <li>SQL, R, Excel Analytics</li>
+                        <li>Dashboarding & Data Visualization</li>
+                        <li>Python (Analysis), Git, Supabase</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Technical Fluency Tags -->
+            <div class="mt-16 text-center scroll-reveal">
+                <h3 class="text-2xl font-extrabold text-gray-900 mb-4">Technical Fluency</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition duration-300 hover:bg-indigo-600 transform hover:-translate-y-1">UX Flow & Wireframing (Figma)</span>
+                    <span class="bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition duration-300 hover:bg-indigo-600 transform hover:-translate-y-1">Requirements Gathering & Documentation</span>
+                    <span class="bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition duration-300 hover:bg-indigo-600 transform hover:-translate-y-1">Java</span>
+                    <span class="bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition duration-300 hover:bg-indigo-600 transform hover:-translate-y-1">HTML/CSS/JS</span>
+                    <span class="bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition duration-300 hover:bg-indigo-600 transform hover:-translate-y-1">React</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Campus & Interests -->
+        <section class="py-16">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-12 text-center scroll-reveal">Interests & Involvement</h2>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 text-lg text-gray-600 scroll-reveal">
+                
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-xl font-extrabold text-indigo-600 mb-3 flex items-center">
+                        <!-- Icon: University -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 10c.87 0 1.5-.73 1.5-1.5v-3c0-.87-.63-1.5-1.5-1.5H3c-.87 0-1.5.63-1.5 1.5v3c0 .87.63 1.5 1.5 1.5"></path><path d="M3 10v9c0 .87.63 1.5 1.5 1.5h15c.87 0 1.5-.63 1.5-1.5v-9"></path><line x1="12" y1="14" x2="12" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        Campus Involvement
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-gray-700">
+                        <li>Lehigh Cricket Club - Founding team & Treasurer</li>
+                        <li>Bangladeshi Student Association - Marketing Chair</li>
+                        <li>Lehigh AI Club Member</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-xl font-extrabold text-indigo-600 mb-3 flex items-center">
+                        <!-- Icon: Car (Interests) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.8-.7-1.5-1.5-1.5h-1.5V10c0-.5-.5-1-1-1h-4c-.5 0-1 .5-1 1v2.5H9c-.8 0-1.5.7-1.5 1.5v3c0 .6.4 1 1 1h2c.6 0 1-.4 1-1v-3h2v3c0 .6.4 1 1 1h2c.6 0 1-.4 1-1v-3c0-.8-.7-1.5-1.5-1.5H19V17z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+                        Key Interests
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-gray-700">
+                        <li>Computer Science and Engineering</li>
+                        <li>**Automotive & Vehicle Design** (Engineering, Performance, UX)</li>
+                        <li>Product Design & User Experience (UX)</li>
+                        <li>Continuous Improvement & Clear Communication</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Footer Section -->
+        <section id="contact" class="py-16 bg-indigo-700 text-white rounded-2xl shadow-2xl scroll-reveal">
+            <div class="text-center max-w-4xl mx-auto px-4">
+                <h2 class="text-4xl font-extrabold mb-4">Let's Connect and Build.</h2>
+                <p class="text-xl opacity-80 mb-8">
+                    I'm prepared to contribute to a team that prioritizes clarity, partnership, and continuous improvement. I would be happy to share more details or walk you through any project.
+                </p>
+                <!-- UPDATED: Changed the second button to Download Resume -->
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="mailto:mazedurrahimfiaz@gmail.com" class="bg-white text-indigo-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 shadow-lg flex items-center justify-center transform hover:scale-105">
+                        <!-- Email Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM2.8 6.4L12 13.5l9.2-7.1"></path></svg>
+                        mazedurrahimfiaz@gmail.com
+                    </a>
+                    <!-- Download Button -->
+                    <a href="PM Background - Mazedur Rahim Fiaz.pdf" download="Mazedur_Rahim_Fiaz_Resume.pdf" class="bg-indigo-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-indigo-400 transition duration-300 shadow-lg flex items-center justify-center transform hover:scale-105">
+                        <!-- Download Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Resume (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center py-8 text-gray-500 text-sm mt-8">
+            <p>&copy; 2025 Mazedur Rahim Fiaz. Designed by Gemini.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
